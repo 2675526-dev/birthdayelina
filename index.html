@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Elina • Birthday Night</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin:0;
+  font-family:'Cinzel', serif;
+  background: linear-gradient(180deg, #0B1D3A, #091330);
+  color:#F5E6C8;
+  overflow-x:hidden;
+}
+
+/* Секции */
+section {
+  position: relative;
+  max-width: 880px;
+  margin: 80px auto;
+  padding: 80px 30px;
+  text-align: center;
+  background: rgba(11,29,58,0.6);
+  border-radius: 24px;
+  box-shadow: 0 0 80px rgba(255,215,0,0.25);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+
+section::after {
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:26px;
+  box-shadow:0 0 90px rgba(255,215,0,0.18), inset 0 0 60px rgba(255,215,0,0.12);
+  pointer-events:none;
+}
+
+/* Блестки */
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFD700, rgba(255,215,0,0.4));
+  animation: sparkleAnim 6s linear infinite;
+  opacity: 0;
+}
+@keyframes sparkleAnim {
+  0% { transform: translateY(0) translateX(0) scale(0.5); opacity:0; }
+  10% { opacity:1; }
+  50% { transform: translateY(100px) translateX(15px) scale(1); opacity:1; }
+  100% { transform: translateY(200px) translateX(-10px) scale(0.8); opacity:0; }
+}
+
+/* Текст */
+h1,h2{
+  background: linear-gradient(90deg,#FFD700,#F5E6C8,#FFD700);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  letter-spacing:4px;
+  text-shadow:0 0 20px rgba(255,215,0,0.6);
+}
+h1{font-size:56px;}
+h2{font-size:38px;}
+p{font-size:24px;line-height:1.8;text-shadow:0 0 6px rgba(255,215,0,0.15);}
+.gold-line{width:170px;height:3px;margin:30px auto;background:linear-gradient(90deg,#FFD700,#F5E6C8,#FFD700);}
+img{max-width:340px;border-radius:20px;box-shadow:0 0 90px rgba(255,215,0,0.45);}
+.timer{font-size:30px;letter-spacing:3px;padding:25px 45px;border-radius:14px;box-shadow:0 0 65px rgba(255,215,0,0.45);display:inline-block;}
+.button{display:inline-block;margin-top:30px;padding:18px 50px;border:1px solid #FFD700;color:#FFD700;text-decoration:none;border-radius:12px;transition:.3s;}
+.button:hover{background:#FFD700;color:#0B1D3A;}
+.form-wrapper{padding:45px;border-radius:26px;background: rgba(11,29,58,0.95);box-shadow:0 0 90px rgba(255,215,0,0.35);}
+.form-wrapper form input, .form-wrapper form select, .form-wrapper form button{font-family:'Cinzel', serif;}
+.signature-section{padding:100px 20px;}
+.signature{font-family:'Great Vibes', cursive;font-size:100px;color:#FFD700;text-shadow:0 0 30px rgba(255,215,0,0.7),0 0 60px rgba(255,215,0,0.4);}
+.signature-sub{font-size:22px;color:rgba(245,230,200,0.85);}
+#music-btn{position:fixed;bottom:30px;right:30px;width:60px;height:60px;border-radius:50%;border:1px solid #FFD700;color:#FFD700;display:flex;align-items:center;justify-content:center;font-size:18px;background:radial-gradient(circle, rgba(255,215,0,0.3), rgba(11,29,58,0.9));box-shadow:0 0 40px rgba(255,215,0,0.6);cursor:pointer;z-index:9999;}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+<div id="music-btn">♫</div>
+
+<section>
+<h1>ELINA</h1>
+<div class="gold-line"></div>
+<p>Birthday Night<br>25 · 01 · 2026</p>
+</section>
+
+<section>
+<h2>Дорогие друзья</h2>
+<div class="gold-line"></div>
+<p>Приглашаю вас на празднование моего дня рождения.<br>Буду рада видеть вас на торжественном вечере.</p>
+</section>
+
+<section>
+<h2>Хозяйка вечера</h2>
+<div class="gold-line"></div>
+<img src="elina.png">
+</section>
+
+<section>
+<h2>Тайминг</h2>
+<div class="gold-line"></div>
+<p>Начало — 18:00<br>Окончание — 00:00</p>
+</section>
+
+<section>
+<h2>Место проведения</h2>
+<div class="gold-line"></div>
+<img src="chateau.jpg">
+<p>Шато Отель Немчиновка Парк</p>
+<a class="button" href="https://yandex.ru/maps/?text=Шато%20Отель%20Немчиновка%20Парк" target="_blank">Открыть в Яндекс Картах</a>
+</section>
+
+<section>
+<h2>До начала вечера</h2>
+<div class="gold-line"></div>
+<div class="timer" id="countdown"></div>
+</section>
+
+<section>
+<h2>Анкета гостя</h2>
+<div class="gold-line"></div>
+
+<div class="form-wrapper">
+  <form id="guestForm">
+    <input type="text" name="name" placeholder="Ваше имя" required style="padding:12px;width:80%;margin:10px 0;border-radius:8px;border:1px solid #FFD700;">
+    <input type="text" name="drink" placeholder="Ваш любимый напиток" style="padding:12px;width:80%;margin:10px 0;border-radius:8px;border:1px solid #FFD700;">
+    <select name="attendance" required style="padding:12px;width:84%;margin:10px 0;border-radius:8px;border:1px solid #FFD700;">
+      <option value="">Выберите вариант</option>
+      <option value="yes">Приду</option>
+      <option value="no">Не смогу</option>
+    </select>
+    <button type="submit" style="padding:15px 45px;margin-top:15px;border:none;background:#FFD700;color:#0B1D3A;border-radius:12px;font-weight:bold;cursor:pointer;">Отправить</button>
+  </form>
+  <p id="formMessage" style="margin-top:15px;color:#FFD700;"></p>
+</div>
+</section>
+
+<section class="signature-section">
+<div class="signature">Elina</div>
+<p class="signature-sub">С любовью ✨</p>
+</section>
+
+<script>
+// Таймер
+const countdownDate = new Date("2026-01-25T18:00:00").getTime();
+setInterval(()=>{
+  const d=countdownDate - new Date().getTime();
+  if(d<0) return;
+  document.getElementById("countdown").innerHTML =
+    `${Math.floor(d/86400000)}д ${Math.floor(d/3600000)%24}ч ${Math.floor(d/60000)%60}м ${Math.floor(d/1000)%60}с`;
+},1000);
+
+// Музыка при скролле или клике
+const music = document.getElementById("music");
+function enableMusic(){ if(music.paused) music.play().catch(()=>{}); }
+document.addEventListener("scroll", enableMusic, {once:true});
+document.addEventListener("click", enableMusic, {once:true});
+
+// Добавляем блестки на каждый блок
+document.querySelectorAll("section").forEach(section=>{
+  for(let i=0;i<15;i++){
+    const s=document.createElement("div");
+    s.className="sparkle";
+    s.style.left=Math.random()*100+"%";
+    s.style.top=Math.random()*80+"%";
+    s.style.width=4+Math.random()*6+"px";
+    s.style.height=4+Math.random()*6+"px";
+    s.style.animationDuration=4+Math.random()*4+"s";
+    section.appendChild(s);
+  }
+});
+
+// Форма для Google Sheets
+const guestForm = document.getElementById("guestForm");
+const sheetUrl = "https://script.google.com/macros/s/AKfycbwQN_3Pxz9v541XVqq1A8DOYiVA7nieKZH7udq6iuUWwWeitXrULZXJQmQTNqNciski/exec";
+
+guestForm.addEventListener("submit", function(e){
+  e.preventDefault();
+  const data = {
+    name: guestForm.name.value,
+    drink: guestForm.drink.value,
+    attendance: guestForm.attendance.value
+  };
+  
+  fetch(sheetUrl,{
+    method:"POST",
+    body: JSON.stringify(data)
+  })
+  .then(res => res.json())
+  .then(res => {
+    guestForm.reset();
+    document.getElementById("formMessage").innerText = "Спасибо! Ваш ответ отправлен ✨";
+  })
+  .catch(err => {
+    document.getElementById("formMessage").innerText = "Ошибка отправки, попробуйте позже.";
+  });
+});
+</script>
+
+</body>
+</html>
+
